@@ -1,6 +1,5 @@
 "use client"
 
-import { SidebarTrigger } from "@/components/ui/sidebar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,18 +14,13 @@ import { ChevronRight } from "lucide-react"
 
 /**
  * DESIGNER NOTE: Wise-style top header
- * — Left: sidebar trigger + WISE logo. Right: Earn CTA + user profile (avatar, name, dropdown).
+ * — Right: Earn CTA + user profile (avatar, name, dropdown).
  * — Restyle: edit button variants, avatar size, or add --wise-* CSS variables in globals.css.
  */
 export function AppHeader() {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-border bg-background px-4">
-      <SidebarTrigger className="-ml-1" />
-      {/* DESIGNER: Replace with your logo asset or SVG; Wise uses green "WISE" wordmark */}
-      <div className="flex items-center gap-2">
-        <span className="text-xl font-bold text-primary">WISE</span>
-      </div>
-      <div className="flex flex-1" />
+    <header className="mt-16 shrink-0 bg-background">
+      <div className="mx-auto flex h-14 w-full max-w-[976px] items-center justify-end gap-4 px-6">
       <div className="flex items-center gap-2">
         <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
           Earn €90
@@ -34,14 +28,14 @@ export function AppHeader() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center gap-2">
-              <Avatar className="size-8">
-                <AvatarImage src="" alt="Carolina Fernandes" />
-                <AvatarFallback className="bg-muted text-muted-foreground text-xs">
-                  CF
+              <Avatar className="size-12">
+                <AvatarImage src="" alt="Matt McColley" />
+                <AvatarFallback className="bg-muted text-muted-foreground text-lg">
+                  MM
                 </AvatarFallback>
               </Avatar>
               <span className="hidden text-sm font-medium sm:inline-block">
-                Carolina Fernandes
+                Matt McColley
               </span>
               <ChevronRight className="size-4 text-muted-foreground" />
             </Button>
@@ -59,6 +53,7 @@ export function AppHeader() {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+      </div>
       </div>
     </header>
   )

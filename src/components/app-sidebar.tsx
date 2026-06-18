@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import {
   Home,
@@ -14,10 +15,37 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import type { LucideIcon } from "lucide-react"
+
+function SidebarNavItem({
+  href,
+  icon: Icon,
+  label,
+  isActive = false,
+}: {
+  href: string
+  icon: LucideIcon
+  label: string
+  isActive?: boolean
+}) {
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton asChild isActive={isActive} className="px-0">
+        <Link href={href} className="flex items-center">
+          <span className="inline-flex pl-4 pr-[8px]">
+            <Icon className="size-4" />
+          </span>
+          <span>{label}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  )
+}
 
 /**
  * DESIGNER NOTE: Wise-style app sidebar (left navigation)
@@ -26,59 +54,35 @@ import {
  */
 export function AppSidebar() {
   return (
-    <Sidebar className="border-r border-sidebar-border">
+    <Sidebar className="top-16 bottom-0 h-auto left-9">
       <SidebarContent>
+        <SidebarHeader className="flex items-center justify-center p-0 pt-4 pb-10">
+          <Image
+            src="/assets/logos/wise-logo-dark-green.png"
+            alt="Wise"
+            width={106}
+            height={24}
+            className="block dark:hidden"
+            priority
+          />
+          <Image
+            src="/assets/logos/wise-logo-light-green.png"
+            alt="Wise"
+            width={106}
+            height={24}
+            className="hidden dark:block"
+            priority
+          />
+        </SidebarHeader>
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive>
-                  <Link href="/" className="flex items-center gap-3">
-                    <Home className="size-4" />
-                    <span>Home</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <CreditCard className="size-4" />
-                    <span>Cards</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <List className="size-4" />
-                    <span>Transactions</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <ArrowLeftRight className="size-4" />
-                    <span>Payments</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <Users className="size-4" />
-                    <span>Recipients</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/" className="flex items-center gap-3">
-                    <BarChart3 className="size-4" />
-                    <span>Insights</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              <SidebarNavItem href="/" icon={Home} label="Home" isActive />
+              <SidebarNavItem href="/" icon={CreditCard} label="Cards" />
+              <SidebarNavItem href="/" icon={List} label="Transactions" />
+              <SidebarNavItem href="/" icon={ArrowLeftRight} label="Payments" />
+              <SidebarNavItem href="/" icon={Users} label="Recipients" />
+              <SidebarNavItem href="/" icon={BarChart3} label="Insights" />
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
